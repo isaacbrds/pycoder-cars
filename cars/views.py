@@ -15,8 +15,11 @@ def cars_list(request):
 
 
 def car_new(request):
-    cars_form = CarForm(request.POST or None)
-    if cars_form.is_valid():
-        cars_form.save()
-        return redirect('cars_list')
+    cars_form = CarForm(request.POST or None, request.FILES or None)
+    if request.method == 'POST':
+      if cars_form.is_valid():
+          cars_form.save()
+          return redirect('cars_list')
+    else:
+        cars_form = CarForm()
     return render(request, 'cars/new_car.html', {'form': cars_form})
