@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+
+{% block content %}
+<div class="d-flex justify-content-center align-items-center mb-4">
+	<h2>Cadastrar Usuário</h2>
+
+</div>
+<form method="post">
+	{% csrf_token %}
+	<div class="form-group mb-4">
+		{{user_form.username.errors}}
+		<label for="id_username">Usuario: </label>
+		{{ user_form.username }}
+	</div>
+
+	<div class="form-group mb-4">
+		{{user_form.password1.errors}}
+		<label for="id_password1">Senha: </label>
+		{{ user_form.password1 }}
+	</div>
+
+	<div class="form-group mb-4">
+		{{user_form.password2.errors}}
+		<label for="id_password2">Confirmação de Senha: </label>
+		{{ user_form.password2 }}
+	</div>
+
+	<input type="submit" class="btn btn-primary" value="Registrar">
+</form>
+
+{% endblock %}

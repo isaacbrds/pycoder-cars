@@ -23,6 +23,7 @@ from django.conf.urls.static import static
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('cars/', include('cars.urls')),  # Inclui as URLs do aplicativo 'cars'
+    path('register/', include('accounts.urls')),  # Inclui as URLs do aplicativo 'cars'
 ]
 
 if settings.DEBUG:
