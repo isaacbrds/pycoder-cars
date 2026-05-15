@@ -26,7 +26,7 @@ def user_login(request):
     else:
         user_form = AuthenticationForm()
     return render(request, 'accounts/login.html', {'user_form': user_form})
-            
+
 def user_logout(request):
     logout(request)
     return redirect('cars_list')
