@@ -31,6 +31,7 @@
                                 <th>Ano</th>
                                 <th>Placa</th>
                                 <th>Preço</th>
+                                <th>Ações</th>
                             </tr>
                         </thead>
                         <tbody class="align-middle">
@@ -50,6 +51,9 @@
                                 <td>{{ car.model_year }}</td>
                                 <td><span class="badge bg-secondary">{{ car.plate }}</span></td>
                                 <td>R$ {{ car.price|floatformat:2 }}</td>
+                                <td>
+                                    <a href="{% url 'car_detail' car.pk %}" class="btn btn-outline-secondary btn-sm"><i class="bi bi-eye"></i></a>
+                                </td>
                             </tr>
                             {% empty %}
                             <tr>

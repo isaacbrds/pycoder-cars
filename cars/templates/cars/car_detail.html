@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}Detalhes do Veículo{% endblock %}
+
+{% block content %}
+<h3 class="text-center mb-5">Detalhes do Veículo</h3>
+<div class="card mb-4 shadow-sm">
+  <div class="row g-0">
+    <div class="col-md-4 ms-2 mt-3 mb-3">
+      {% comment %} Exibe a foto do carro, ou um placeholder se não houver foto {% endcomment %}
+      {% if car.photo %}
+      <img src="{{ car.photo.url }}" class="img-fluid rounded-start" alt="Foto do {{ car.brand.name }} {{ car.model }}">
+      {% else %}
+      <div class="d-flex align-items-center justify-content-center h-100 bg-light">
+        <span class="text-muted">Sem foto disponível</span>
+      </div>
+      {% endif %}
+    </div>
+    <div class="col-md-7">
+      <div class="card-body">
+        <h3 class="card-title"><b>Marca: {{ car.brand.name }}</b></h3>
+        <p class="card-text"><strong>Modelo:</strong> {{ car.model }}</p>
+        <p class="card-text"><strong>Ano:</strong> {{ car.factory_year }}</p>
+        <p class="card-text"><strong>Placa:</strong> <span class="badge bg-secondary">{{ car.plate }}</span></p>
+        <p class="card-text"><strong>Preço:</strong> R$ {{ car.price|floatformat:2 }}</p>
+      </div>
+
+    </div>
+    <div class="card-footer text-center">
+      <a href="{% url 'edit_car' car.pk %}" class="btn btn-primary"><i class="bi bi-pencil-square ms-1"></i> Editar</a>
+    </div>
+  </div>
+</div>
+<a href="{% url 'cars_list' %}" class="btn btn-outline-primary"><i class="bi bi-arrow-left"></i> Voltar para a lista</a>
+{% endblock %}
